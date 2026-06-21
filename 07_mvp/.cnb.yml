@@ -1,0 +1,22 @@
+main:
+  push:
+    - stages:
+        - name: build-and-push
+          script: |
+            docker build -t ${CNB_DOCKER_REGISTRY}/${CNB_REPO_SLUG_LOWERCASE}:latest .
+            docker push ${CNB_DOCKER_REGISTRY}/${CNB_REPO_SLUG_LOWERCASE}:latest
+      services:
+        - docker
+
+$:
+  vscode:
+    - runner:
+        cpus: 4
+      services:
+        - docker
+        - name: vscode
+          options:
+            onlyPreview: true
+            launch: docker run -d --network host -e PORT=8686 docker.cnb.cool/wen069/future-city-4:latest
+            keepAliveTimeout: 3600000
+            daemon: true

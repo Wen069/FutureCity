@@ -1,0 +1,5 @@
+workspace:
+  launch:
+    button:
+      name: 开始游玩
+      description: 未来之城 · 第一卷 入城
